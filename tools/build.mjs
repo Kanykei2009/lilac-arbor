@@ -40,4 +40,5 @@ const page = readFileSync(join(root, 'src/page.html'), 'utf8')
 
 const out = join(root, 'hero-standalone.html');
 writeFileSync(out, page);
+writeFileSync(join(root, 'index.html'), page);           // GitHub Pages entry point
 console.log(`hero-standalone.html  ${(page.length / 1024 / 1024).toFixed(2)} MB  (engine ${(engine.length / 1024).toFixed(0)} KB)`);

@@ -4,7 +4,9 @@ A single full-screen hero for **Lilac Arbor**, a fictional hillside winery and w
 a glowing WebGL point-cloud canopy of wisteria, blossoms and grapes, with falling petals,
 cursor push/glow, virtual-scroll fly-through and a dispersal effect on the arrow button.
 
-**Open `hero-standalone.html`** — one self-contained file (fonts, textures and the ambient
+Live: https://kanykei2009.github.io/lilac-arbor/
+
+**Open `hero-standalone.html`** (`index.html` is the same file, for GitHub Pages) — one self-contained file (fonts, textures and the ambient
 loop are inlined as `data:` URIs). It runs from `file://` and makes no network requests.
 
 ## Layout
