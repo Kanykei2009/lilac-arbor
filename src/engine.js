@@ -278,7 +278,7 @@ const FinalShader = {
     tDiffuse: { value: null },
     tRay0: { value: null }, tRay1: { value: null }, tRay2: { value: null },
     uTime: { value: 0 }, uSplit: { value: 1 }, uShrink: { value: 0 }, uGrain: { value: 0.02 },
-    uRayAlpha: { value: 0.05 }, uRes: { value: new THREE.Vector2(1, 1) }, uIntro: { value: 0 },
+    uRayAlpha: { value: 0.05 }, uRes: { value: new THREE.Vector2(1, 1) }, uIntro: { value: 0 }, uDim: { value: 1 },
   },
   vertexShader: /* glsl */ `
     varying vec2 vUv;
@@ -286,7 +286,7 @@ const FinalShader = {
   `,
   fragmentShader: /* glsl */ `
     uniform sampler2D tDiffuse, tRay0, tRay1, tRay2;
-    uniform float uTime, uSplit, uShrink, uGrain, uRayAlpha, uIntro;
+    uniform float uTime, uSplit, uShrink, uGrain, uRayAlpha, uIntro, uDim;
     uniform vec2 uRes;
     varying vec2 vUv;
     float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -311,7 +311,7 @@ const FinalShader = {
       vec2 q = dir * vec2(1.0, 1.08);
       float d = length(q) * 1.41421;
       float vig = 1.0 - smoothstep(0.42 - uShrink * 0.3, 1.18 - uShrink * 0.35, d);
-      c *= mix(0.06, 1.0, vig);
+      c *= mix(0.06, 1.0, vig) * uDim;
 
       // monochrome film grain
       float n = hash(uv * uRes + fract(t * 7.13) * 100.0) - 0.5;
@@ -324,7 +324,7 @@ const FinalShader = {
 /* ------------------------------------------------------------------ engine */
 export async function create(opts) {
   const {
-    container, assets, onReady = () => {}, onIntroShown = () => {}, reducedMotion = false,
+    container, assets, onReady = () => {}, onIntroShown = () => {}, reducedMotion = false, nativeScroll = false, nativeScrollFactor = 3,
   } = opts;
 
   const isSmall = Math.min(window.innerWidth, window.innerHeight) < 600 || window.innerWidth <= 820;
@@ -606,8 +606,13 @@ export async function create(opts) {
   window.addEventListener('pointerup', (e) => { if (e.pointerType === 'touch') mouse.target = 0; });
 
   let u = 0, smoothU = 0, prevSmoothU = 0, autoScroll = !reducedMotion, l = autoScroll ? 1 : 0;
-  const vs = new VirtualScroll({ mouseMultiplier: 1, touchMultiplier: 20, keyStep: 120, preventTouch: true, passive: false });
-  vs.on((e) => { u += e.deltaY; });
+  // Virtual scroll for a single-screen hero; with a long page, native scroll drives the camera.
+  let driftU = 0;
+  if (!nativeScroll) {
+    const vs = new VirtualScroll({ mouseMultiplier: 1, touchMultiplier: 20, keyStep: 120, preventTouch: true, passive: false });
+    vs.on((e) => { u += e.deltaY; });
+  }
+  let dim = 1, dimTarget = 1;
 
   /* ---------- hover dispersal */
   let buttonHover = false, buttonHoverProgress = 0;
@@ -641,7 +646,14 @@ export async function create(opts) {
 
     // scroll: idle forward drift + eased camera progress
     l += ((autoScroll ? 1 : 0) - l) * Math.min(1, 0.25 * dtF);
-    u += (-5 * l * dtF) / 1;
+    if (nativeScroll) {
+      driftU += (-5 * l * dtF) / 1;
+      u = driftU - window.scrollY * nativeScrollFactor;
+    } else {
+      u += (-5 * l * dtF) / 1;
+    }
+    dim += (dimTarget - dim) * Math.min(1, dt * 3);
+    finalPass.uniforms.uDim.value = dim;
     prevSmoothU = smoothU;
     smoothU += (u - smoothU) * (1 - Math.pow(1 - 0.15, dtF));
     velocity = (smoothU - prevSmoothU) / Math.max(dtF, 0.001);
@@ -706,6 +718,7 @@ export async function create(opts) {
 
   return {
     startHoverTransition, stopHoverTransition,
+    setDim(v) { dimTarget = clamp(v, 0, 1); },
     audioStore: () => audioStore,
     debug: { get progress() { return fract(-smoothU / scrollRange); }, get hover() { return buttonHoverProgress; }, mouse },
   };

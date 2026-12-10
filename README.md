@@ -1,28 +1,32 @@
-# Lilac Arbor — hanging wisteria canopy hero
+# Глициния — цветочная мастерская
 
-A single full-screen hero for **Lilac Arbor**, a fictional hillside winery and wisteria garden:
-a glowing WebGL point-cloud canopy of wisteria, blossoms and grapes, with falling petals,
-cursor push/glow, virtual-scroll fly-through and a dispersal effect on the arrow button.
+Сайт: https://kanykei2009.github.io/lilac-arbor/
 
-Live: https://kanykei2009.github.io/lilac-arbor/
+Одностраничный сайт цветочной мастерской. Сверху висит светящийся 3D-сад из глицинии, сакуры и миндаля (WebGL, три.js r154), падают лепестки. Ниже идут букеты недели, конструктор букета, раздел о доставке и контакты.
 
-**Open `hero-standalone.html`** (`index.html` is the same file, for GitHub Pages) — one self-contained file (fonts, textures and the ambient
-loop are inlined as `data:` URIs). It runs from `file://` and makes no network requests.
+**Что внутри:**
+- **3D-сад** реагирует на курсор и летит вперёд при прокрутке. При наведении на стрелку он рассыпается в огоньки.
+- **Букеты недели**: карточки нарисованы из тех же спрайтов, что и сад. Кнопка «Изменить» переносит букет в конструктор.
+- **Конструктор**: цветы добавляются в живой предпросмотр, есть упаковка и открытка с текстом, цена считается сразу.
+- **Повод**: «Признание», «День рождения» и другие поводы подбирают готовый букет.
+- **Заказ**: собирается текст заказа, его можно скопировать или отправить в Telegram.
+- **Открытка**: букет можно скачать картинкой PNG.
+- **Приветствие** зависит от времени суток у посетителя.
+- **Звуки ночного сада** включаются кнопкой в углу.
 
-## Layout
+Всё лежит в одном файле `index.html` (он же `hero-standalone.html`): шрифты, текстуры и звук встроены, внешних запросов нет.
 
-| Path | What |
-|---|---|
-| `hero-standalone.html` | built deliverable |
-| `src/engine.js` | three.js r154 engine (points, camera path, post-processing, audio) |
-| `src/page.html` | markup, styles, falling-petal canvas, UI wiring |
-| `tools/gen_assets.py` | procedural sprite atlas, terrain map, god rays, dust, ambient loop |
-| `tools/build.mjs` | bundles the engine with esbuild and inlines everything |
-| `assets/` | generated assets |
+## Что заменить перед запуском
 
-## Build
+В `src/page.html`:
+- адрес, телефон и часы работы в подвале;
+- цены, `FLOWERS`, `PRESETS`;
+- валюту `CUR`;
+- стоимость доставки `DELIVERY`, порог бесплатной доставки `FREE_FROM`.
 
-Requires Node 18+, Python 3 with numpy and Pillow, and ffmpeg (libmp3lame).
+## Сборка
+
+Нужны Node 18+, Python 3 с numpy и Pillow, ffmpeg (libmp3lame).
 
 ```bash
 npm install
@@ -30,8 +34,9 @@ python3 tools/gen_assets.py
 node tools/build.mjs
 ```
 
-## Notes
-
-- The scene is built as an upright valley and mirrored with CSS `scaleY(-1)`, so it hangs
-  from above; atlas sprites are stored upside down for the same reason.
-- Point count: `POINT_COUNT` in `src/engine.js` (110k desktop, 60k on small/low-power devices).
+| Путь | Что |
+|---|---|
+| `src/engine.js` | 3D-движок: точки, путь камеры, пост-обработка, звук |
+| `src/page.html` | разметка, стили, конструктор букетов, лепестки |
+| `tools/gen_assets.py` | процедурные спрайты, карта, лучи, пыль, звук |
+| `tools/build.mjs` | сборка в один HTML |
