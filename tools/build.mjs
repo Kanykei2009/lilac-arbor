@@ -1,6 +1,6 @@
 // Builds hero-standalone.html: one file, every asset inlined as a data: URI.
 import { build } from 'esbuild';
-import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,7 +29,18 @@ const assets = {
   rays: [0, 1, 2].map((i) => uri(A(`ray${i}.png`), 'image/png')),
   dust: uri(A('dust.png'), 'image/png'),
   audio: uri(mp3, 'audio/mpeg'),
+  photos: {},
 };
+// bouquet photos: assets/photos/<preset id>.jpg (fog, peach, midnight, rain, tender, fireflies)
+const photoDir = A('photos');
+if (existsSync(photoDir)) {
+  const MIME = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+  for (const f of readdirSync(photoDir)) {
+    const m = f.match(/^([a-z]+)\.(jpe?g|png|webp)$/i);
+    if (m) assets.photos[m[1].toLowerCase()] = uri(join(photoDir, f), MIME[m[2].toLowerCase()]);
+  }
+}
+console.log('photos:', Object.keys(assets.photos).join(', ') || 'none (drawn bouquets)');
 const fonts = join(root, 'node_modules/@fontsource');
 const RANGES = {
   latin: 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',

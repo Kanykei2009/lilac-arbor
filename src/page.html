@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Глициния — цветочная мастерская</title>
-<meta name="description" content="Глициния — цветочная мастерская. Авторские букеты из глицинии, сакуры и миндаля. Соберите свой букет онлайн, доставим за 90 минут.">
+<title>Глициния — цветы с доставкой по Бишкеку</title>
+<meta name="description" content="Глициния — цветочная мастерская в Бишкеке. Авторские букеты из глицинии, сакуры и миндаля. Соберите свой букет онлайн — доставим по Бишкеку за 90 минут.">
 <meta name="theme-color" content="#0b0a0c">
 <style>
 %%FONTS%%
@@ -81,14 +81,24 @@ h1,.cap,.lead,.bye,.stepc{text-shadow:0 2px 24px rgba(0,0,0,.55)}
 .chip[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
 
 /* bouquets */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+@media (min-width:1001px){.cards .card:nth-child(3n+2){margin-top:70px}}
+.ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#140f17}
+.ph img,.ph canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ph img{object-fit:cover;transform:scale(1.02);transition:transform 1.4s cubic-bezier(.2,.7,.2,1);filter:saturate(1.04) contrast(1.02)}
+.card:hover .ph img{transform:scale(1.08)}
+.ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,6,10,0) 45%,rgba(8,6,10,.15) 62%,rgba(8,6,10,.86));pointer-events:none}
+.ph-cap{position:absolute;left:24px;right:24px;bottom:20px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.ph-cap h3,.ph-cap .price{text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.ph-cap .price{white-space:nowrap}
+.ph .tag{position:absolute;top:18px;left:18px;z-index:1;height:30px;padding:0 13px;display:inline-flex;align-items:center;border-radius:99px;background:rgba(245,239,226,.92);color:var(--ink);font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .card{border:1px solid var(--line);border-radius:24px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s}
 .card:hover{transform:translateY(-6px);border-color:rgba(226,208,255,.4)}
-.card canvas{display:block;width:100%;aspect-ratio:4/4.3}
-.card-b{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card h3{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1}
+.card-b{padding:18px 24px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1}
 .card p{font-size:14.5px;line-height:1.55;color:var(--muted)}
-.card-f{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center}
+.card-f{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card-f small{font-size:12.5px;color:var(--muted);line-height:1.4}
 .price{font-family:var(--serif);font-size:28px;font-weight:500}
 
 /* builder */
@@ -153,6 +163,7 @@ dialog .note{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.5}
 
 @media (max-width:1000px){
   .b-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr}
   .b-stage{position:relative;top:0}
   .steps{grid-template-columns:1fr 1fr}
 }
@@ -170,7 +181,7 @@ dialog .note{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.5}
   .cap{font-size:17px}
   .corner{right:16px;bottom:18px;font-size:11px}
   .corner .hint,.corner i{display:none}
-  .steps,.f-grid{grid-template-columns:1fr}
+  .steps,.f-grid,.cards{grid-template-columns:1fr}
   .b-panel{padding:6px 18px 22px}
   .b-total strong{font-size:38px}
 }
@@ -186,7 +197,7 @@ dialog .note{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.5}
 <canvas id="petals" aria-hidden="true"></canvas>
 
 <header id="top" class="fade">
-  <a class="logo" href="#hero" aria-label="Глициния — на главную">Глициния <small>цветочная мастерская</small></a>
+  <a class="logo" href="#hero" aria-label="Глициния — на главную">Глициния <small>цветы · Бишкек</small></a>
   <nav aria-label="Главное меню"><a href="#bouquets">Букеты</a><a href="#builder">Собрать букет</a><a href="#how">Доставка</a><a class="pill" href="#builder">Заказать</a></nav>
 </header>
 
@@ -194,7 +205,7 @@ dialog .note{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.5}
   <section class="hero" id="hero">
     <p class="hello fade" id="hello"><i></i><span id="helloText">Добрый вечер</span></p>
     <h1 class="fade">Сотканы <em>из&nbsp;света.</em></h1>
-    <p class="cap fade">Авторские букеты из глицинии, сакуры и миндаля.<br>Соберём при вас и привезём за 90 минут.</p>
+    <p class="cap fade">Авторские букеты из глицинии, сакуры и миндаля.<br>Доставим по Бишкеку за 90 минут.</p>
     <a class="go fade" href="#builder" id="go" aria-label="Собрать букет"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
   </section>
 
@@ -221,8 +232,8 @@ dialog .note{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.5}
       <div class="b-panel reveal">
         <ul class="b-list" id="bList"></ul>
         <div class="b-opts" role="group" aria-label="Упаковка"><span>Упаковка</span>
-          <button class="chip" data-wrap="kraft" aria-pressed="true">Крафт · 200 ₽</button>
-          <button class="chip" data-wrap="silk" aria-pressed="false">Лиловый шёлк · 350 ₽</button>
+          <button class="chip" data-wrap="kraft" aria-pressed="true">Крафт · 150 сом</button>
+          <button class="chip" data-wrap="silk" aria-pressed="false">Лиловый шёлк · 250 сом</button>
           <button class="chip" data-wrap="none" aria-pressed="false">Без упаковки</button>
         </div>
         <label class="b-note">Текст открытки <span id="noteCost"></span>
@@ -233,7 +244,7 @@ dialog .note{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.5}
           <button class="chip" data-when="Завтра, ко времени" aria-pressed="false">Завтра, ко времени</button>
         </div>
         <div class="b-total">
-          <div><small>Итого</small><strong id="total" aria-live="polite">0 ₽</strong><small id="delivery"></small></div>
+          <div><small>Итого</small><strong id="total" aria-live="polite">0 сом</strong><small id="delivery"></small></div>
           <button class="btn" id="order" disabled>Оформить заказ</button>
         </div>
         <button class="linkish" id="saveCard" disabled>Сохранить открытку с букетом</button>
@@ -248,7 +259,7 @@ dialog .note{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.5}
     <div class="steps">
       <div class="stepc reveal"><div class="n">01</div><h3>Собираем в день заказа</h3><p>Цветы приходят к нам каждое утро. Ни одного букета «со вчера».</p></div>
       <div class="stepc reveal"><div class="n">02</div><h3>Присылаем фото</h3><p>Перед отправкой вы видите букет и можете попросить что-то поменять.</p></div>
-      <div class="stepc reveal"><div class="n">03</div><h3>Везём за 90 минут</h3><p>Курьер в термобоксе. Доставка — 350 ₽, бесплатно от 5 000 ₽.</p></div>
+      <div class="stepc reveal"><div class="n">03</div><h3>Везём за 90 минут</h3><p>Курьер в термобоксе по всему Бишкеку. Доставка — 250 сом, бесплатно от 4 000 сом.</p></div>
       <div class="stepc reveal"><div class="n">04</div><h3>Свежесть 7 дней</h3><p>Если букет загрустит раньше — заменим. Просто пришлите фото.</p></div>
     </div>
   </section>
@@ -257,9 +268,9 @@ dialog .note{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.5}
 <footer id="contacts">
   <p class="bye reveal">Пусть <em>цветёт.</em></p>
   <div class="f-grid">
-    <div><h4>Мастерская</h4>ул. Садовая, 12<br>Ежедневно с 8:00 до 23:00</div>
-    <div><h4>Связаться</h4><a href="tel:+70000000000">+7 (000) 000-00-00</a><br><a href="#builder">Заказать онлайн</a></div>
-    <div><h4>Глициния</h4>Цветочная мастерская.<br>Букеты, которые светятся.</div>
+    <div><h4>Мастерская</h4>г. Бишкек, ул. Примерная, 1<br>Ежедневно с 8:00 до 23:00</div>
+    <div><h4>Связаться</h4><a href="tel:+996000000000">+996 (000) 000-000</a><br><a href="#builder">Заказать онлайн</a></div>
+    <div><h4>Глициния</h4>Цветочная мастерская в Бишкеке.<br>Доставка по городу и пригородам.</div>
   </div>
   <p class="copy">© <span id="year">2026</span> Глициния. Все цветы — с любовью.</p>
 </footer>
@@ -293,7 +304,7 @@ dialog .note{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.5}
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var engine = null;
-  var CUR = ' ₽';
+  var CUR = '\u00a0сом';
   var fmt = function (n) { return n.toLocaleString('ru-RU') + CUR; };
   $('#year').textContent = new Date().getFullYear();
 
@@ -381,25 +392,25 @@ dialog .note{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.5}
   var atlas = new Image();
   var CW = 1500 / 8, CH = 1312 / 7;
   var FLOWERS = [
-    { id: 'wl', name: 'Глициния лиловая', note: 'длинные кисти, медовый аромат', price: 450, cells: [16, 17, 18, 19, 20, 21, 22, 23], len: 0.44, size: 0.36 },
-    { id: 'wv', name: 'Глициния фиалковая', note: 'густой цвет, вечерний оттенок', price: 480, cells: [25, 27, 29, 31], len: 0.42, size: 0.35 },
-    { id: 'sk', name: 'Сакура', note: 'розовые ветви, нежные лепестки', price: 320, cells: [8, 9, 10, 11, 12, 13, 14, 15], len: 0.4, size: 0.34 },
-    { id: 'am', name: 'Розовый миндаль', note: 'весенняя ветка с бутонами', price: 350, cells: [24, 26, 28, 30, 48, 50, 52, 54], len: 0.38, size: 0.33 },
-    { id: 'mx', name: 'Садовая ветка', note: 'глициния, белый цвет, ягоды', price: 520, cells: [32, 33, 34, 35, 36, 37, 38, 39], len: 0.36, size: 0.36 },
-    { id: 'gr', name: 'Декоративный виноград', note: 'персиковые грозди', price: 290, cells: [0, 2, 4, 6], len: 0.24, size: 0.24 },
-    { id: 'lv', name: 'Листья лозы', note: 'винные, бронзовые, сливовые', price: 150, cells: [40, 41, 42, 44, 45, 46, 47], len: 0.2, size: 0.3 },
-    { id: 'lt', name: 'Огоньки', note: 'тёплая микрогирлянда в букете', price: 400, cells: [43], len: 0.3, size: 0.12, light: true }
+    { id: 'wl', name: 'Глициния лиловая', note: 'длинные кисти, медовый аромат', price: 350, cells: [16, 17, 18, 19, 20, 21, 22, 23], len: 0.44, size: 0.36 },
+    { id: 'wv', name: 'Глициния фиалковая', note: 'густой цвет, вечерний оттенок', price: 380, cells: [25, 27, 29, 31], len: 0.42, size: 0.35 },
+    { id: 'sk', name: 'Сакура', note: 'розовые ветви, нежные лепестки', price: 250, cells: [8, 9, 10, 11, 12, 13, 14, 15], len: 0.4, size: 0.34 },
+    { id: 'am', name: 'Розовый миндаль', note: 'весенняя ветка с бутонами', price: 280, cells: [24, 26, 28, 30, 48, 50, 52, 54], len: 0.38, size: 0.33 },
+    { id: 'mx', name: 'Садовая ветка', note: 'глициния, белый цвет, ягоды', price: 400, cells: [32, 33, 34, 35, 36, 37, 38, 39], len: 0.36, size: 0.36 },
+    { id: 'gr', name: 'Декоративный виноград', note: 'персиковые грозди', price: 220, cells: [0, 2, 4, 6], len: 0.24, size: 0.24 },
+    { id: 'lv', name: 'Листья лозы', note: 'винные, бронзовые, сливовые', price: 100, cells: [40, 41, 42, 44, 45, 46, 47], len: 0.2, size: 0.3 },
+    { id: 'lt', name: 'Огоньки', note: 'тёплая микрогирлянда в букете', price: 300, cells: [43], len: 0.3, size: 0.12, light: true }
   ];
   var BY_ID = {}; FLOWERS.forEach(function (f) { BY_ID[f.id] = f; });
-  var WRAPS = { kraft: { name: 'Крафт', price: 200 }, silk: { name: 'Лиловый шёлк', price: 350 }, none: { name: 'Без упаковки', price: 0 } };
-  var NOTE_PRICE = 100, DELIVERY = 350, FREE_FROM = 5000;
+  var WRAPS = { kraft: { name: 'Крафт', price: 150 }, silk: { name: 'Лиловый шёлк', price: 250 }, none: { name: 'Без упаковки', price: 0 } };
+  var NOTE_PRICE = 80, DELIVERY = 250, FREE_FROM = 4000;
 
   var PRESETS = [
-    { id: 'fog', name: 'Лиловый туман', text: 'Глициния двух оттенков в лиловом шёлке. Тихо, глубоко, по-вечернему.', wrap: 'silk', items: { wl: 7, wv: 3, lv: 3 } },
+    { id: 'fog', tag: 'Хит', name: 'Лиловый туман', text: 'Глициния двух оттенков в лиловом шёлке. Тихо, глубоко, по-вечернему.', wrap: 'silk', items: { wl: 7, wv: 3, lv: 3 } },
     { id: 'peach', name: 'Персиковый вечер', text: 'Сакура, садовые ветки и персиковые грозди. Тёплый, как закат.', wrap: 'kraft', items: { sk: 5, mx: 2, gr: 3, lv: 2 } },
-    { id: 'midnight', name: 'Розовая полночь', text: 'Миндаль и сакура с огоньками внутри — светится в темноте.', wrap: 'silk', items: { am: 6, sk: 3, wv: 2, lt: 1 } },
+    { id: 'midnight', tag: 'Светится', name: 'Розовая полночь', text: 'Миндаль и сакура с огоньками внутри — светится в темноте.', wrap: 'silk', items: { am: 6, sk: 3, wv: 2, lt: 1 } },
     { id: 'rain', name: 'Сад после дождя', text: 'Садовые ветки и глициния с листьями лозы. Свежо и немного дико.', wrap: 'kraft', items: { mx: 4, wl: 3, lv: 4 } },
-    { id: 'tender', name: 'Тихая нежность', text: 'Девять веток сакуры без упаковки — только лента и честность.', wrap: 'none', items: { sk: 9, lv: 2 } },
+    { id: 'tender', tag: 'Нежный', name: 'Тихая нежность', text: 'Девять веток сакуры без упаковки — только лента и честность.', wrap: 'none', items: { sk: 9, lv: 2 } },
     { id: 'fireflies', name: 'Светлячки', text: 'Глициния и миндаль, а между ними — две гирлянды тёплых огоньков.', wrap: 'kraft', items: { wl: 5, am: 3, lt: 2 } }
   ];
   var MOODS = [
@@ -582,20 +593,35 @@ dialog .note{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.5}
   }
 
   /* ---------------- cards */
+  var PHOTOS = window.__ARBOR_ASSETS.photos || {};
+  function plural(n, a, b, c) { var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; }
+  function composition(p) {
+    var n = 0; for (var k in p.items) n += p.items[k];
+    return n + ' ' + plural(n, 'ветка', 'ветки', 'веток') + ' · ' + WRAPS[p.wrap].name.toLowerCase();
+  }
   var cardsEl = $('#cards');
   var cardViews = PRESETS.map(function (p) {
     var art = document.createElement('article');
     art.className = 'card reveal';
-    art.innerHTML = '<canvas role="img" aria-label="Букет «' + p.name + '»"></canvas><div class="card-b"><h3>' + p.name + '</h3><p>' + p.text +
-      '</p><div class="card-f"><span class="price">' + fmt(priceOf(p.items, p.wrap, false)) + '</span><button class="btn-s" data-preset="' + p.id + '">Изменить</button></div></div>';
+    // a real photo when assets/photos/<id>.jpg exists at build time, otherwise the drawn bouquet
+    var photo = PHOTOS[p.id];
+    var media = photo
+      ? '<img src="' + photo + '" alt="Букет «' + p.name + '» — фото" loading="lazy" decoding="async">'
+      : '<canvas role="img" aria-label="Букет «' + p.name + '»"></canvas>';
+    art.innerHTML = '<div class="ph">' + media + (p.tag ? '<span class="tag">' + p.tag + '</span>' : '') +
+      '<div class="ph-cap"><h3>' + p.name + '</h3><span class="price">' + fmt(priceOf(p.items, p.wrap, false)) + '</span></div></div>' +
+      '<div class="card-b"><p>' + p.text + '</p><div class="card-f"><small>' + composition(p) + '</small><button class="btn-s" data-preset="' + p.id + '">Изменить</button></div></div>';
     cardsEl.appendChild(art);
     io.observe(art);
     var v = { el: art, cv: art.querySelector('canvas'), stems: stemsFrom(p.items, 0), p: p, anim: false };
-    art.addEventListener('pointerenter', function () { v.anim = true; loopCard(v); });
-    art.addEventListener('pointerleave', function () { v.anim = false; });
+    if (v.cv) {
+      art.addEventListener('pointerenter', function () { v.anim = true; loopCard(v); });
+      art.addEventListener('pointerleave', function () { v.anim = false; });
+    }
     return v;
   });
   function drawCard(v, t) {
+    if (!v.cv) return;
     var f = fitCanvas(v.cv);
     renderBouquet(f.ctx, f.w, f.h, v.stems, v.p.wrap, '', t || 0, { still: !v.anim, tieY: 0.76 });
   }
@@ -693,7 +719,7 @@ dialog .note{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.5}
     var c = count(), total = c ? priceOf(state.items, state.wrap, state.note) : 0;
     var deliv = total >= FREE_FROM ? 0 : DELIVERY;
     $('#total').textContent = fmt(total + (c ? deliv : 0));
-    $('#delivery').textContent = c ? (deliv ? 'включая доставку 350 ₽ · бесплатно от 5 000 ₽' : 'доставка бесплатно') : 'добавьте цветы';
+    $('#delivery').textContent = c ? (deliv ? 'включая доставку по Бишкеку ' + fmt(DELIVERY) + ' · бесплатно от ' + fmt(FREE_FROM) : 'доставка по Бишкеку бесплатно') : 'добавьте цветы';
     $('#noteCost').textContent = state.note ? '· ' + fmt(NOTE_PRICE) : '';
     $('#order').disabled = !c; $('#saveCard').disabled = !c;
     $('#bEmpty').classList.toggle('hide', c > 0);
@@ -716,7 +742,8 @@ dialog .note{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.5}
     FLOWERS.forEach(function (f) { var n = state.items[f.id]; if (n) lines.push('— ' + f.name + ' × ' + n); });
     lines.push('Упаковка: ' + WRAPS[state.wrap].name);
     if (state.note) lines.push('Открытка: «' + state.note + '»');
-    lines.push('Доставка: ' + state.when);
+    lines.push('Доставка: ' + state.when + ', Бишкек');
+    lines.push('Адрес: ');
     lines.push('Итого: ' + $('#total').textContent);
     return lines.join('\n');
   }
@@ -759,7 +786,7 @@ dialog .note{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.5}
     x.fillText(state.name ? '«' + state.name + '»' : 'Букет для вас', W / 2, 150);
     x.font = '500 22px Manrope, sans-serif';
     x.fillStyle = 'rgba(245,239,226,.6)';
-    x.fillText('ГЛИЦИНИЯ · ЦВЕТОЧНАЯ МАСТЕРСКАЯ', W / 2, H - 70);
+    x.fillText('ГЛИЦИНИЯ · ЦВЕТЫ В БИШКЕКЕ', W / 2, H - 70);
     var a = document.createElement('a');
     a.download = 'букет-глициния.png';
     a.href = c.toDataURL('image/png');
