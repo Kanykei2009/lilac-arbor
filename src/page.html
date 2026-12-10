@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lilac Arbor — Hung with light</title>
+<meta name="description" content="Lilac Arbor: wine and wisteria on the hill. Open for long summer nights.">
+<style>
+@font-face{font-family:"Antonio";font-weight:400;font-style:normal;font-display:block;src:url(%%FONT_ANTONIO%%) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:400;font-style:normal;font-display:block;src:url(%%FONT_MANROPE_400%%) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:500;font-style:normal;font-display:block;src:url(%%FONT_MANROPE_500%%) format("woff2")}
+:root{--cream:#f5efe2;--ink:#151510;--u:min(calc(100vw/1600),calc(100vh/900))}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#000;color:var(--cream);font-family:"Manrope",system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overscroll-behavior:none;touch-action:none}
+a{color:inherit;text-decoration:none}
+#valley{position:fixed;inset:0;z-index:0}
+#valley .js-canvas-container,#valley canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.js-canvas-container canvas{transform:scaleY(-1)}
+#petals{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.ui{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+.ui.on{opacity:1}
+.ui a,.ui button{pointer-events:auto}
+header{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(24*var(--u)) calc(44*var(--u)) 0}
+.logo{font-weight:500;font-size:calc(26*var(--u));letter-spacing:-.02em}
+nav{display:flex;align-items:center;gap:calc(44*var(--u));font-weight:500;font-size:calc(14.5*var(--u));letter-spacing:.16em;text-transform:uppercase}
+nav a{transition:opacity .2s}
+nav a:not(.pill):hover{opacity:.6}
+.pill{display:inline-flex;align-items:center;height:calc(46*var(--u));padding:0 calc(26*var(--u));border-radius:99px;background:var(--cream);color:var(--ink);transition:transform .25s}
+.pill:hover{transform:translateY(-1px)}
+.hero{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);display:flex;flex-direction:column;align-items:center;text-align:center}
+h1{font-family:"Antonio",sans-serif;font-weight:400;font-size:calc(158*var(--u));line-height:.92;letter-spacing:-.012em;white-space:nowrap}
+.cap{margin-top:calc(48*var(--u));font-size:calc(20*var(--u));line-height:1.3}
+.go{margin-top:calc(34*var(--u));width:calc(58*var(--u));height:calc(58*var(--u));border-radius:50%;border:1.5px solid var(--cream);display:flex;align-items:center;justify-content:center;transition:background-color .3s,color .3s;color:var(--cream)}
+.go svg{width:calc(22*var(--u));height:calc(22*var(--u));fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.go:hover,.go:focus-visible,.go.is-hover{background:var(--cream);color:var(--ink)}
+.corner{position:absolute;right:calc(44*var(--u));bottom:calc(44*var(--u));display:flex;align-items:center;gap:calc(18*var(--u));font-weight:500;font-size:calc(12.5*var(--u));letter-spacing:.16em;text-transform:uppercase}
+.corner i{display:block;width:1px;height:calc(26*var(--u));background:rgba(245,239,226,.45)}
+.sound{background:none;border:0;color:var(--cream);cursor:pointer;width:calc(28*var(--u));height:calc(28*var(--u));display:flex;align-items:center;justify-content:center}
+.sound svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sound svg path:first-child{fill:currentColor}
+.sound[aria-pressed="false"] .w{display:none}
+.sound[aria-pressed="true"] .x{display:none}
+a:focus-visible,button:focus-visible{outline:1.5px solid var(--cream);outline-offset:4px}
+.loader{position:fixed;inset:0;z-index:3;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity 1s}
+.loader span{display:block;width:max(6px,calc(9*var(--u)));height:max(6px,calc(9*var(--u)));border-radius:50%;background:var(--cream);animation:pulse 1.2s ease-in-out infinite}
+.loader.gone{opacity:0;pointer-events:none}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.4);opacity:.4}}
+@media (max-width:820px){
+  :root{--u:1px}
+  header{padding:18px 18px 0}
+  nav a:not(.pill){display:none}
+  .pill{height:40px;padding:0 18px;font-size:12px}
+  .hero{left:20px;right:20px}
+  h1{font-size:clamp(64px,19vw,96px);white-space:normal}
+  .cap{font-size:17px}
+  .corner{left:20px;right:20px;bottom:30px;justify-content:center;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){.loader span{animation:none}}
+</style>
+</head>
+<body>
+<div id="valley" aria-hidden="true"><div class="js-canvas-container"></div></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<div class="ui" id="ui">
+  <header>
+    <a class="logo" href="#" aria-label="Lilac Arbor">Lilac Arbor</a>
+    <nav aria-label="Main"><a href="#">Wines</a><a href="#">Garden</a><a href="#">Events</a><a class="pill" href="#">Book a visit</a></nav>
+  </header>
+  <section class="hero">
+    <h1>Hung with light.</h1>
+    <p class="cap">Wine and wisteria on the hill.<br>Open for long summer nights.</p>
+    <a class="go" href="#" id="go" aria-label="Plan your visit"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </section>
+  <div class="corner"><span>Scroll to wander</span><i></i>
+    <button class="sound" id="sound" aria-pressed="false" aria-label="Ambient sound">
+      <svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="m16 10 4 4m0-4-4 4"/></svg>
+    </button>
+  </div>
+</div>
+<div class="loader" id="loader"><span></span></div>
+
+<script>window.__ARBOR_ASSETS=%%ASSETS%%;</script>
+<script>%%ENGINE%%</script>
+<script>
+(function () {
+  'use strict';
+  var ui = document.getElementById('ui');
+  var loader = document.getElementById('loader');
+  var go = document.getElementById('go');
+  var soundBtn = document.getElementById('sound');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var engine = null;
+  var gustTarget = 0;
+
+  /* ---------------- 3D canopy */
+  function showUI() { ui.classList.add('on'); }
+  function ready() { loader.classList.add('gone'); }
+  ArborEngine.create({
+    container: document.querySelector('.js-canvas-container'),
+    assets: window.__ARBOR_ASSETS,
+    reducedMotion: reduced,
+    onReady: ready,
+    onIntroShown: showUI
+  }).then(function (e) { engine = e; window.__arbor = e; })
+    .catch(function (err) {
+      // no WebGL: keep the type and the petals
+      console.warn('Canopy unavailable:', err);
+      ready(); showUI();
+    });
+
+  /* ---------------- arrow hover = dispersal */
+  var hovering = false, touchTimer = 0;
+  function start() { if (hovering) return; hovering = true; gustTarget = 1; go.classList.add('is-hover'); engine && engine.startHoverTransition(); }
+  function stop() { if (!hovering) return; hovering = false; gustTarget = 0; go.classList.remove('is-hover'); engine && engine.stopHoverTransition(); }
+  go.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') start(); });
+  go.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') stop(); });
+  go.addEventListener('focus', function () { if (go.matches(':focus-visible')) start(); });
+  go.addEventListener('blur', stop);
+  // touch: a tap plays a short burst and reassembles on its own (no sticky hover)
+  go.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'touch') return;
+    start(); clearTimeout(touchTimer); touchTimer = setTimeout(stop, 1600);
+  });
+  go.addEventListener('click', function (e) { e.preventDefault(); });
+
+  /* ---------------- sound */
+  soundBtn.addEventListener('click', function () {
+    if (!engine) return;
+    engine.audioStore().toggleMute().then(function (muted) {
+      soundBtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
+    });
+  });
+
+  /* ---------------- falling petals */
+  var cv = document.getElementById('petals');
+  var ctx = cv.getContext('2d');
+  var COLORS = [['#c93a7c', '#ffc2de'], ['#d8466e', '#ffd0d9'], ['#7c4ad0', '#e0cbff'], ['#e2804a', '#ffdcb4'], ['#b0378f', '#ffb3e0']];
+  var BLURS = [0, 1.5, 4, 8];
+  var SPR = 128, PAD = 40, SIZE = SPR + PAD * 2;   // drawn large so DPR 2 stays crisp
+  var sprites = COLORS.map(function (c) {
+    return BLURS.map(function (b) {
+      var s = document.createElement('canvas'); s.width = s.height = SIZE;
+      var x = s.getContext('2d');
+      var k = SPR / 64;                             // blur values are given for a 64 px sprite
+      x.translate(SIZE / 2, SIZE / 2);
+      if (b) x.filter = 'blur(' + (b * k) + 'px)';
+      var S = SPR;
+      var g = x.createLinearGradient(0, -S * 0.46, 0, S * 0.46);
+      g.addColorStop(0, c[1]); g.addColorStop(1, c[0]);
+      x.fillStyle = g;
+      x.beginPath();
+      x.moveTo(0.04 * S, -0.44 * S);               // tip, with a small notch
+      x.bezierCurveTo(0.36 * S, -0.3 * S, 0.34 * S, 0.22 * S, 0, 0.46 * S);
+      x.bezierCurveTo(-0.34 * S, 0.22 * S, -0.36 * S, -0.3 * S, -0.04 * S, -0.44 * S);
+      x.lineTo(0, -0.38 * S);
+      x.closePath();
+      x.fill();
+      return s;
+    });
+  });
+
+  var W = 0, H = 0, dpr = 1, petals = [];
+  var rand = Math.random;
+  function spawn(p, top) {
+    p.z = rand();
+    p.size = 9 + p.z * p.z * 44;
+    p.x = rand() * W;
+    p.y = top ? -(60 + rand() * 270) : rand() * H;
+    p.vy = 18 + p.z * 46 + rand() * 10;
+    p.amp = 14 + rand() * 30; p.freq = 0.5 + rand() * 0.9; p.ph = rand() * 6.28;
+    p.rot = rand() * 6.28; p.spin = (rand() * 2 - 1) * 0.8;
+    p.flip = rand() * 6.28; p.flipSpeed = 1.2 + rand() * 2.2;
+    p.c = (rand() * COLORS.length) | 0;
+    p.blur = p.z > 0.88 ? 3 : p.z > 0.72 ? 2 : p.z < 0.12 ? 1 : 0;
+    p.gx = 0; p.gy = 0;
+    return p;
+  }
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var n = Math.round(Math.max(30, Math.min(80, (W * H) / 18000)));
+    if (reduced) n = Math.round(n * 0.5);
+    while (petals.length < n) petals.push(spawn({}, false));
+    petals.length = n;
+    petals.sort(function (a, b) { return a.z - b.z; });
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  var mx = 0.5, my = 0.5, smx = 0.5, smy = 0.5, gust = 0, layerA = 0, last = performance.now();
+  window.addEventListener('pointermove', function (e) { mx = e.clientX / W; my = e.clientY / H; }, { passive: true });
+
+  function tick(now) {
+    var dt = Math.min((now - last) / 1000, 0.1); last = now;
+    smx += (mx - smx) * Math.min(1, dt * 3);
+    smy += (my - smy) * Math.min(1, dt * 3);
+    gust += (gustTarget - gust) * Math.min(1, dt * 2.5);
+    if (ui.classList.contains('on')) layerA += (1 - layerA) * Math.min(1, dt * 1.2);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    if (layerA > 0.002) {
+      var cx = W / 2, cy = H / 2, damp = Math.exp(-dt * 2.2);
+      for (var i = 0; i < petals.length; i++) {
+        var p = petals[i];
+        p.y += p.vy * (1 + 0.6 * gust) * dt;
+        p.ph += p.freq * dt;
+        p.rot += p.spin * dt;
+        p.flip += p.flipSpeed * dt;
+        // gust: push outward from the screen centre, scaled by depth
+        var dx = p.x - cx, dy = p.y - cy, dl = Math.sqrt(dx * dx + dy * dy) || 1;
+        p.gx = p.gx * damp + (dx / dl) * 260 * (0.4 + p.z) * gust * dt * 2.2;
+        p.gy = p.gy * damp + (dy / dl) * 160 * gust * dt * 2.2;
+        p.x += p.gx * dt; p.y += p.gy * dt;
+        var ox = -(smx - 0.5) * 60 * (0.2 + p.z), oy = -(smy - 0.5) * 34 * (0.2 + p.z);
+        var px = p.x + Math.sin(p.ph) * p.amp + ox, py = p.y + oy;
+        if (py > H + 80 || px < -120 || px > W + 120) { spawn(p, true); continue; }
+        var cf = Math.abs(Math.cos(p.flip));
+        var alpha = (0.6 + p.z * 0.4) * (0.55 + 0.45 * cf) * layerA;
+        var sc = p.size / SPR;
+        var sx = (0.25 + 0.75 * cf);
+        var cr = Math.cos(p.rot), sr = Math.sin(p.rot);
+        ctx.globalAlpha = alpha;
+        ctx.setTransform(cr * sx * sc * dpr, sr * sx * sc * dpr, -sr * sc * dpr, cr * sc * dpr, px * dpr, py * dpr);
+        ctx.drawImage(sprites[p.c][p.blur], -SIZE / 2, -SIZE / 2);
+      }
+      ctx.globalAlpha = 1;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
